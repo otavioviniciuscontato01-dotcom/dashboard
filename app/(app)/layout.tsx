@@ -14,9 +14,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     supabase.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null), supabase.rpc('last_daily_update')])
   const company = (co as any)?.company ?? ''
   return (<div className="shell"><PwaSetup /><input type="checkbox" id="mt" hidden />
-    <aside className="rail"><div className="brand"><Mark />Tráfego Desk</div>
+    <aside className="rail"><div className="brand"><Mark />Tráfego Desk<label htmlFor="mt" className="close-nav" aria-label="Fechar menu">✕</label></div>
       <Nav items={admin ? ADMIN : CLIENT} /><div className="me"><b>{profile.full_name || (admin ? 'Administrador' : company)}</b><span>{admin ? 'Administrador' : company}</span>
-        <form action={logout}><button className="link">Sair</button></form></div></aside>
+        <form action={logout}><button className="link">Sair</button></form></div></aside><label htmlFor="mt" className="backdrop" aria-hidden="true" />
     <div><div className="top"><label htmlFor="mt" className="menu">Menu</label><span className="crumb">{admin ? 'Painel do administrador' : company}</span>
       <span className="upd">{last ? `Última atualização: ${fmtDateTime(last as string)}` : 'Aguardando a primeira atualização das 21:00'}</span>
       <Link href="/notificacoes" className="bell" aria-label={`Notificações${count ? `, ${count} não lidas` : ''}`}><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0" /></svg>{!!count && <i>{count}</i>}</Link></div>{children}</div></div>)

@@ -7,7 +7,8 @@ const IC: Record<string, string> = {
   file: 'M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM14 3v5h5', set: 'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4', edit: 'M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z', list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01' }
 export function Nav({ items }: { items: { group: string; links: { href: string; label: string; i: string }[] }[] }) {
   const path = usePathname()
+  const close = () => { const el = document.getElementById('mt') as HTMLInputElement | null; if (el) el.checked = false }
   return (<nav>{items.map((g) => (<div key={g.group}><p className="grp">{g.group}</p>
     {g.links.map((l) => { const on = l.href.split('/').length <= 2 ? path === l.href : path.startsWith(l.href)
-      return <Link key={l.href} href={l.href} className={'nl' + (on ? ' on' : '')}><svg viewBox="0 0 24 24" aria-hidden><path d={IC[l.i]} /></svg>{l.label}</Link> })}</div>))}</nav>)
+      return <Link key={l.href} href={l.href} onClick={close} className={'nl' + (on ? ' on' : '')}><svg viewBox="0 0 24 24" aria-hidden><path d={IC[l.i]} /></svg>{l.label}</Link> })}</div>))}</nav>)
 }
