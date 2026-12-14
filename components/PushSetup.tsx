@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
-import { savePushSubscription, removePushSubscription } from '@/lib/actions'
+import { savePushSubscription, removePushSubscription, testPushAction } from '@/lib/actions'
 const b64 = (s: string) => { const p = '='.repeat((4 - (s.length % 4)) % 4), r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from([...r].map((c) => c.charCodeAt(0))) }
 export function PushSetup() {
   const [st, setSt] = useState('loading'), [msg, setMsg] = useState('')
@@ -40,6 +40,7 @@ export function PushSetup() {
     } catch { setMsg('Não foi possível ativar as notificações neste dispositivo.') }
   }
   async function disable() { const reg = await navigator.serviceWorker.getRegistration('/sw.js'); const sub = await reg?.pushManager.getSubscription(); if (sub) { await removePushSubscription(sub.endpoint); await sub.unsubscribe() } setSt('off') }
+  async function sendTest() { setMsg(''); const r = await testPushAction(); setMsg(r.ok || r.error || '') }
   const T: Record<string, string> = {
     loading: 'Verificando este dispositivo…', unsupported: 'Este navegador não suporta notificações push.', novapid: 'O servidor ainda não tem as chaves de push configuradas (VAPID). Veja o README.',
     denied: 'As notificações estão bloqueadas. Libere nas configurações do navegador ou do iPhone (Ajustes > Notificações) e volte aqui.',
@@ -52,6 +53,7 @@ export function PushSetup() {
       : <p className="empty">No Android/Desktop: use o ícone de instalar na barra de endereço do navegador (ou menu → <b>Instalar aplicativo</b>).</p>}
   </div>
   <div className="panel" style={{ marginBottom: 14 }}><h2>Notificações no celular</h2><p className="empty">{T[st]}</p>
-    {st === 'off' && <button className="btn lime" onClick={enable}>Ativar notificações</button>}{st === 'on' && <button className="btn" onClick={disable}>Desativar neste dispositivo</button>}
-    {msg && <p className="msg err">{msg}</p>}</div></>)
+    {st === 'off' && <button className="btn lime" onClick={enable}>Ativar notificações</button>}
+    {st === 'on' && <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}><button className="btn lime" onClick={sendTest}>Testar notificação</button><button className="btn" onClick={disable}>Desativar neste dispositivo</button></div>}
+    {msg && <p className={msg.includes('Erro') || msg.includes('Não') || msg.includes('Nenhum') ? 'msg err' : 'msg ok'}>{msg}</p>}</div></>)
 }

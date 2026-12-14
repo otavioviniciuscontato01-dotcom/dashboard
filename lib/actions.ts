@@ -126,6 +126,13 @@ export async function savePushSubscription(sub: { endpoint?: string; p256dh?: st
   return error ? { error: 'Não foi possível salvar a inscrição do dispositivo.' } : { ok: 'ok' }
 }
 export async function removePushSubscription(endpoint: string) { const { supabase } = await getSession(); await supabase.from('push_subscriptions').delete().eq('endpoint', endpoint) }
+export async function testPushAction(): Promise<S> {
+  const { user, profile } = await getSession()
+  try {
+    const r = await notifyUsers([user.id], { title: 'Teste de notificação', body: 'Push funcionando neste dispositivo!', url: profile.role === 'admin' ? '/admin' : '/cliente', category: 'atualizacao', audience: profile.role === 'admin' ? 'admin' : 'client', clientId: profile.client_id })
+    return r.pushed > 0 ? { ok: `Notificação enviada (${r.pushed} dispositivo(s)).` } : { error: 'Nenhum dispositivo inscrito ainda para este usuário.' }
+  } catch (e: any) { return { error: e?.message || 'Erro ao enviar teste.' } }
+}
 export async function setClientActive(fd: FormData) {
   const { supabase } = await requireAdmin(); const id = str(fd, 'id'), on = fd.get('active') === 'true'
   await supabase.from('clients').update({ contract_status: on ? 'active' : 'paused' }).eq('id', id)
