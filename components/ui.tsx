@@ -1,6 +1,6 @@
 import { brl } from '@/lib/metrics'
 export { Chart } from './Chart'
-export const Mark = () => (<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden><rect width="32" height="32" rx="8" fill="#2563eb"/><g stroke="#fff" strokeWidth="2.6" strokeLinecap="round"><path d="M9 17v4M14 12v12M19 15v6M24 9v14"/></g></svg>)
+export const Mark = () => (<img src="/logo.png" alt="JM Climatização" width={40} height={40} style={{ objectFit: 'contain', borderRadius: 8, background: '#fff' }} />)
 export function Stat({ label, value, hint, tone }: { label: string; value: string | number | null; hint?: string; tone?: 'lime' | 'violet' | 'dark' }) {
   const none = value === null || value === 'Sem dados'
   return (<div className={'stat ' + (tone || '')}><span className="sl">{label}</span><strong className={none ? 'none' : ''}>{none ? 'Sem dados' : value}</strong>{hint && <em>{hint}</em>}</div>)

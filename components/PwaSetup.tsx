@@ -61,7 +61,7 @@ export function PwaSetup() {
       }}
     >
       <div style={{ lineHeight: 1.35 }}>
-        <b style={{ display: 'block', marginBottom: 2 }}>Instalar Tráfego Desk</b>
+        <b style={{ display: 'block', marginBottom: 2 }}>Instalar JM Climatização</b>
         {prompt ? (
           <span style={{ color: '#cbd5e1' }}>Adicione à tela inicial do celular.</span>
         ) : (
